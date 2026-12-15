@@ -1,0 +1,15 @@
+required:
+  feature:
+    cache: "key-value cache with TTL (ported from ssac pkg/cache)"
+    session: "session store with TTL (ported from ssac pkg/session)"
+    file: "file upload/download/delete over local or S3 backends (ported from ssac pkg/file)"
+    pgtypex: "pgtype conversion helpers for generated code (ported from ssac pkg/pgtypex)"
+    storage: "object storage upload/delete/presign (ported from ssac pkg/storage)"
+    rules: "repository-wide rule tests for injected storage contracts"
+  type:
+    model: "domain struct (Claim, Ground, Rule, Node, Graph)"
+    engine: "core evaluation logic"
+    util: "shared utility"
+    rule: "individual judgment rule function"
+    interface: "Go interface definition"
+    adapter: "HTTP middleware adapter (net/http)"

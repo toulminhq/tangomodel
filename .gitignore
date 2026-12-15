@@ -1,0 +1,23 @@
+# 로컬 에이전트·도구 설정 (커밋 안 함)
+CLAUDE.md
+AGENTS.md
+.claude/
+.clari/
+**/.tsma/
+tsma-results.jsonl
+.whyso/
+
+# 비밀
+.env*
+*.key
+*.pem
+session.json
+
+# 로컬 Go 워크스페이스
+go.work
+go.work.sum
+
+# 시험·빌드 산출물
+*.test
+*.out
+coverage*.txt
