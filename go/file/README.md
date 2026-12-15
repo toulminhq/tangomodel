@@ -1,6 +1,8 @@
 # file
 
 파일/객체 저장소의 업로드, 다운로드, 삭제와 레코드 순회를 제공한다. 로컬 디스크와 AWS S3 두 백엔드를 `FileModel` 인터페이스로 추상화한다. ssac `pkg/file`을 toulmin rule/do 꼴로 옮겼다.
+SQL로 로컬 CSV·TSV·JSONL을 집계할 때는 선택 모듈 [DuckDB SQL Model](../duckdb/README.md)을 사용한다.
+
 
 ## 개요
 

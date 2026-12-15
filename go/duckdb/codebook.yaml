@@ -1,0 +1,10 @@
+required:
+  feature:
+    duckdb: "Optional DuckDB SQL queries over local files"
+  type:
+    model: "domain struct (Claim, Ground, Rule, Node, Graph)"
+    engine: "core evaluation logic"
+    util: "shared utility"
+    rule: "individual judgment rule function"
+    interface: "Go interface definition"
+    adapter: "HTTP middleware adapter (net/http)"

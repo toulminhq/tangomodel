@@ -1,5 +1,6 @@
 required:
   feature:
+    duckdb: "Optional DuckDB SQL queries over local files"
     cache: "key-value cache with TTL (ported from ssac pkg/cache)"
     session: "session store with TTL (ported from ssac pkg/session)"
     file: "file upload/download/delete over local or S3 backends (ported from ssac pkg/file)"
