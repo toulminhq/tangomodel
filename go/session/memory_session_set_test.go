@@ -14,8 +14,8 @@ func TestMemorySessionSet(t *testing.T) {
 	if err := m.Set(ctx, "k", map[string]int{"a": 1}, time.Minute); err != nil {
 		t.Fatal(err)
 	}
-	if raw := m.(*memorySession).store["k"].value; raw != `{"a":1}` {
-		t.Fatalf("stored %q", raw)
+	if found, err := NewMemorySession().Get(ctx, "k", new(any)); found || err != nil {
+		t.Fatal("independent session stores must not share records")
 	}
 	var got map[string]int
 	if found, err := m.Get(ctx, "k", &got); !found || err != nil || got["a"] != 1 {
