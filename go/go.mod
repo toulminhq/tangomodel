@@ -10,7 +10,7 @@ require (
 	github.com/jackc/pgx/v5 v5.13.0
 	github.com/oapi-codegen/runtime v1.9.1
 	github.com/toulminhq/tangostd/go v0.0.0
-	github.com/toulminhq/toulmin/go v0.10.1-0.20261214151855-84f7dc320058
+	github.com/toulminhq/toulmin/go v1.0.0
 )
 
 require (
