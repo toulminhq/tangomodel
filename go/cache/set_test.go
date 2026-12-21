@@ -6,29 +6,29 @@ import (
 	"context"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestSet(t *testing.T) {
 	Init(NewMemoryCache())
-	ctx := toulmin.NewContext()
-	key := toulmin.InSpec{Name: "key", Value: "k"}
-	value := toulmin.InSpec{Name: "value", Value: "v"}
-	ttl := toulmin.InSpec{Name: "ttl", Value: int64(60)}
-	if err := Set(ctx, toulmin.Backing{key, value, ttl}); err != nil {
+	ctx := tangine.NewContext()
+	key := tangine.InSpec{Name: "key", Value: "k"}
+	value := tangine.InSpec{Name: "value", Value: "v"}
+	ttl := tangine.InSpec{Name: "ttl", Value: int64(60)}
+	if err := Set(ctx, tangine.Backing{key, value, ttl}); err != nil {
 		t.Fatal(err)
 	}
 	var got string
 	if _, _ = defaultModel.Get(context.Background(), "k", &got); got != "v" {
 		t.Fatalf("stored %q", got)
 	}
-	for _, backing := range []toulmin.Backing{{value, ttl}, {key, ttl}, {key, value}} {
+	for _, backing := range []tangine.Backing{{value, ttl}, {key, ttl}, {key, value}} {
 		if err := Set(ctx, backing); err == nil {
 			t.Fatalf("expected error for %v", backing)
 		}
 	}
 	Init(nil)
-	if err := Set(ctx, toulmin.Backing{key, value, ttl}); err == nil {
+	if err := Set(ctx, tangine.Backing{key, value, ttl}); err == nil {
 		t.Fatal("before Init: want error")
 	}
 }

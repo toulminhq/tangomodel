@@ -12,7 +12,7 @@ import (
 	"testing"
 
 	"github.com/aws/aws-sdk-go-v2/service/s3/types"
-	toulminerrors "github.com/toulminhq/tangostd/go/errors"
+	tangineerrors "github.com/tangine/tangstd/go/errors"
 )
 
 func TestWrapNotFound(t *testing.T) {
@@ -40,7 +40,7 @@ func TestWrapNotFound(t *testing.T) {
 		t.Fatalf("S3 did not report NoSuchKey: %v", noSuchKey)
 	}
 	for _, err := range []error{fmt.Errorf("open: %w", fs.ErrNotExist), noSuchKey, &types.NoSuchKey{}, s3Err("gone")} {
-		var se *toulminerrors.ServiceError
+		var se *tangineerrors.ServiceError
 		got := wrapNotFound(err)
 		if !errors.As(got, &se) || se.Status != 0 || se.Code != "not_found" || !errors.Is(got, err) {
 			t.Fatalf("wrapNotFound(%v) = %v", err, got)

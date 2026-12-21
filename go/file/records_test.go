@@ -5,7 +5,7 @@ package file
 import (
 	"context"
 	"errors"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 	"io"
 	"strings"
 	"testing"
@@ -16,9 +16,9 @@ func TestRecords(t *testing.T) {
 	defer Init(defaultModel)
 	model := &recordsModel{Reader: strings.NewReader("hello\n")}
 	Init(model)
-	ctx := toulmin.NewContext()
-	b := toulmin.Backing{toulmin.InSpec{Name: "key", Value: "file"}, toulmin.InSpec{Name: "format", Value: "text"}, toulmin.OutSpec{Name: "result", Path: []string{"rows"}}}
-	if err := Records(ctx, append(b, toulmin.InSpec{Name: "end", Path: []string{"missing"}})); err == nil {
+	ctx := tangine.NewContext()
+	b := tangine.Backing{tangine.InSpec{Name: "key", Value: "file"}, tangine.InSpec{Name: "format", Value: "text"}, tangine.OutSpec{Name: "result", Path: []string{"rows"}}}
+	if err := Records(ctx, append(b, tangine.InSpec{Name: "end", Path: []string{"missing"}})); err == nil {
 		t.Fatal("unresolved range")
 	}
 	bind := func() func(context.Context, func(any) error) error {

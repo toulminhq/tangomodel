@@ -1,11 +1,11 @@
 //ff:type feature=storage type=model
-//ff:what Funcs — the storage package's TANGO-callable functions (UploadFile, DeleteFile, PresignURL)
+//ff:what Funcs — the storage package's TANGDOWN-callable functions (UploadFile, DeleteFile, PresignURL)
 package storage
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
-// Funcs lists the functions TANGO documents may call from this package.
-var Funcs = toulmin.Registry{
+// Funcs lists the functions TANGDOWN documents may call from this package.
+var Funcs = tangine.Registry{
 	"UploadFile": {Fn: UploadFile, Usage: `
 in:
   bucket: string

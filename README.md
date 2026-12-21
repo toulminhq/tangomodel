@@ -1,22 +1,22 @@
-# tangomodel
+# tangmodel
 
-[![version](https://img.shields.io/badge/version-v1.0.1-blue)](https://github.com/toulminhq/tangomodel/releases)
+[![version](https://img.shields.io/badge/version-v1.0.1-blue)](https://github.com/tangine/tangmodel/releases)
 
-TANGO 업무에 세션, 캐시와 파일 저장소를 연결하는 Go 라이브러리다. 호스트가 저장소 구현을 주입한다.
+TANGDOWN 업무에 세션, 캐시와 파일 저장소를 연결하는 Go 라이브러리다. 호스트가 저장소 구현을 주입한다.
 
 ## 설치와 확인
 
 Go 1.27.5 기준이다. [go.mod](go/go.mod)의 상대 경로를 유지하도록 같은 상위 폴더에서 다음 명령을 실행한다.
 
 ```sh
-git clone https://github.com/toulminhq/toulmin.git
-git clone https://github.com/toulminhq/tangostd.git
-git clone https://github.com/toulminhq/tangomodel.git
-cd tangomodel/go
+git clone https://github.com/tangine/tangine.git
+git clone https://github.com/tangine/tangstd.git
+git clone https://github.com/tangine/tangmodel.git
+cd tangmodel/go
 GOWORK=off go test ./session -run '^Test(MemorySession_SetGetDelete)$'
 ```
 
-Go에서 가져올 때는 `github.com/toulminhq/tangomodel/go/session`처럼 패키지까지 지정한다. 다른 프로젝트에서 로컬 판본을 사용할 때는 호스트의 Go 워크스페이스에 각 저장소의 `go` 디렉터리를 등록한다. 예제 문서의 `tangostd/…`는 TANGO 참조 이름이다.
+Go에서 가져올 때는 `github.com/tangine/tangmodel/go/session`처럼 패키지까지 지정한다. 다른 프로젝트에서 로컬 판본을 사용할 때는 호스트의 Go 워크스페이스에 각 저장소의 `go` 디렉터리를 등록한다. 예제 문서의 `tangstd/…`는 TANGDOWN 참조 이름이다.
 
 ## 패키지
 
@@ -28,7 +28,7 @@ Go에서 가져올 때는 `github.com/toulminhq/tangomodel/go/session`처럼 패
 
 ## 사용 예
 
-[임시 글 저장과 조회](tango/modeldemo/Session.tango.md)를 실행하려면 호스트 시작 시 Go에서 `session.Init(session.NewMemorySession())`을 호출한다. 인증된 사용자마다 고유 키를 부여한다. 아래 업무는 900초간 글을 보관한다. 프로세스가 종료되면 메모리 데이터가 사라진다.
+[임시 글 저장과 조회](tangdown/modeldemo/Session.tangdown.md)를 실행하려면 호스트 시작 시 Go에서 `session.Init(session.NewMemorySession())`을 호출한다. 인증된 사용자마다 고유 키를 부여한다. 아래 업무는 900초간 글을 보관한다. 프로세스가 종료되면 메모리 데이터가 사라진다.
 
 ```markdown
 1. {key: 맥락["key"], value: 맥락["draft"], ttl: 900} 로 `session`.`Set` 한다

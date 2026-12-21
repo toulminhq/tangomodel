@@ -4,16 +4,16 @@ package file
 
 import (
 	"fmt"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
-func recordBound(ctx toulmin.Context, b toulmin.Backing, name string, fallback int64) (int64, error) {
+func recordBound(ctx tangine.Context, b tangine.Backing, name string, fallback int64) (int64, error) {
 	for _, spec := range b {
-		in, ok := spec.(toulmin.InSpec)
+		in, ok := spec.(tangine.InSpec)
 		if !ok || in.Name != name {
 			continue
 		}
-		n, err := toulmin.Arg[int64](ctx, b, name)
+		n, err := tangine.Arg[int64](ctx, b, name)
 		if err != nil {
 			return 0, err
 		}

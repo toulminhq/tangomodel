@@ -1,14 +1,14 @@
 # DuckDB SQL Model
 
-`github.com/toulminhq/tangomodel/go/duckdb`는 로컬 CSV·TSV·JSONL 한 파일에 대해 이름이 있는 SELECT를 실행한다. 공급사별 건수처럼 집계가 필요하면 이 모듈을 선택한다. 원본 순서나 구간만 필요할 때는 [file.Records](../file/README.md)를 사용할 수 있다.
+`github.com/tangine/tangmodel/go/duckdb`는 로컬 CSV·TSV·JSONL 한 파일에 대해 이름이 있는 SELECT를 실행한다. 공급사별 건수처럼 집계가 필요하면 이 모듈을 선택한다. 원본 순서나 구간만 필요할 때는 [file.Records](../file/README.md)를 사용할 수 있다.
 
 ## 모듈 선택
 
-`tangomodel/go`와 별도 Go 모듈이다. DuckDB를 사용하는 앱의 `go.mod`에만 추가한다. 로컬 체크아웃을 사용하는 앱에서는 아래 명령으로 연결한다.
+`tangmodel/go`와 별도 Go 모듈이다. DuckDB를 사용하는 앱의 `go.mod`에만 추가한다. 로컬 체크아웃을 사용하는 앱에서는 아래 명령으로 연결한다.
 
 ```sh
-go mod edit -replace=github.com/toulminhq/tangomodel/go/duckdb=/path/to/tangomodel/go/duckdb
-go mod edit -require=github.com/toulminhq/tangomodel/go/duckdb@v0.0.0
+go mod edit -replace=github.com/tangine/tangmodel/go/duckdb=/path/to/tangmodel/go/duckdb
+go mod edit -require=github.com/tangine/tangmodel/go/duckdb@v0.0.0
 ```
 
 코드에서 모듈을 가져온 뒤 `go mod tidy`를 실행한다. 드라이버는 CGO와 C++ 런타임이 필요하다. Linux의 `/proc/self/fd`에서 검증했다. macOS의 `/dev/fd` 경로는 미검증이며 Windows는 지원하지 않는다.
@@ -16,7 +16,7 @@ go mod edit -require=github.com/toulminhq/tangomodel/go/duckdb@v0.0.0
 ## 이름 있는 쿼리
 
 ```go
-import "github.com/toulminhq/tangomodel/go/duckdb"
+import "github.com/tangine/tangmodel/go/duckdb"
 
 var supplierCounts = duckdb.Query{
     Name: "SupplierCounts",
@@ -42,17 +42,17 @@ rows, err := supplierCounts.Many(ctx, root, "products.tsv", after)
 |---|---|
 | `One(ctx, root, key, args...)` | `map[string]any` 한 행. 없으면 `errors.Is(err, sql.ErrNoRows)`가 참이며 두 행 이상도 오류다. |
 | `Many(ctx, root, key, args...)` | `[]map[string]any` 목록. 일치하는 행이 없으면 빈 슬라이스다. |
-| `Stream(root, key, args...)` | TANGO Each가 소비하는 `func(context.Context, func(any) error) error`를 반환한다. |
+| `Stream(root, key, args...)` | TANGDOWN Each가 소비하는 `func(context.Context, func(any) error) error`를 반환한다. |
 
-TANGO에서 호출하는 프로젝트의 모델 함수는 조회 결과를 맥락에 쓴다. 아래 코드는 미리 구성한 `root`를 사용한다. 파일 경로와 필터만 업무에서 받는다.
+TANGDOWN에서 호출하는 프로젝트의 모델 함수는 조회 결과를 맥락에 쓴다. 아래 코드는 미리 구성한 `root`를 사용한다. 파일 경로와 필터만 업무에서 받는다.
 
 ```go
-func SupplierCounts(ctx toulmin.Context, backing toulmin.Backing) error {
-    key, err := toulmin.Arg[string](ctx, backing, "key")
+func SupplierCounts(ctx tangine.Context, backing tangine.Backing) error {
+    key, err := tangine.Arg[string](ctx, backing, "key")
     if err != nil {
         return err
     }
-    after, err := toulmin.Arg[int64](ctx, backing, "after")
+    after, err := tangine.Arg[int64](ctx, backing, "after")
     if err != nil {
         return err
     }
@@ -70,7 +70,7 @@ func SupplierCounts(ctx toulmin.Context, backing toulmin.Backing) error {
 
 ## 검증
 
-`tangomodel/go/duckdb`에서 독립적으로 실행한다.
+`tangmodel/go/duckdb`에서 독립적으로 실행한다.
 
 ```sh
 ulimit -v 8000000

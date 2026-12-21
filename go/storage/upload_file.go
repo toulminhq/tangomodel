@@ -8,7 +8,7 @@ import (
 
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/service/s3"
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // UploadFile is the object-upload do (@func uploadFile): it puts data with
@@ -16,32 +16,32 @@ import (
 // output — https://<bucket>.s3.<region>.amazonaws.com/<key>, or
 // <endpoint>/<bucket>/<key> when endpoint (optional; MinIO etc.) is given.
 // A missing input, client setup failure or PutObject failure is an error.
-func UploadFile(ctx toulmin.Context, backing toulmin.Backing) error {
-	bucket, err := toulmin.Arg[string](ctx, backing, "bucket")
+func UploadFile(ctx tangine.Context, backing tangine.Backing) error {
+	bucket, err := tangine.Arg[string](ctx, backing, "bucket")
 	if err != nil {
 		return err
 	}
-	key, err := toulmin.Arg[string](ctx, backing, "key")
+	key, err := tangine.Arg[string](ctx, backing, "key")
 	if err != nil {
 		return err
 	}
-	data, err := toulmin.Arg[[]byte](ctx, backing, "data")
+	data, err := tangine.Arg[[]byte](ctx, backing, "data")
 	if err != nil {
 		return err
 	}
-	contentType, err := toulmin.Arg[string](ctx, backing, "content-type")
+	contentType, err := tangine.Arg[string](ctx, backing, "content-type")
 	if err != nil {
 		return err
 	}
-	endpoint, err := toulmin.OptArg[string](ctx, backing, "endpoint")
+	endpoint, err := tangine.OptArg[string](ctx, backing, "endpoint")
 	if err != nil {
 		return err
 	}
-	region, err := toulmin.Arg[string](ctx, backing, "region")
+	region, err := tangine.Arg[string](ctx, backing, "region")
 	if err != nil {
 		return err
 	}
-	gctx := toulmin.GoContext(ctx)
+	gctx := tangine.GoContext(ctx)
 	client, err := newS3Client(gctx, endpoint, region)
 	if err != nil {
 		return err

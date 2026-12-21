@@ -1,12 +1,12 @@
 # storage
 
-S3 호환 스토리지(AWS S3, MinIO 등)에 대한 Presigned URL / Upload / Delete 패키지. ssac `pkg/storage`를 toulmin rule/do 꼴로 옮겼다.
+S3 호환 스토리지(AWS S3, MinIO 등)에 대한 Presigned URL / Upload / Delete 패키지. ssac `pkg/storage`를 tangine rule/do 꼴로 옮겼다.
 
 ## 개요
 
-TANGO 문서는 `Funcs`에 등록된 do `PresignURL`·`UploadFile`·`DeleteFile`을 부른다. 세 do는 모두 `func(ctx toulmin.Context, backing toulmin.Backing) error` 꼴이며, 입력은 `backing`의 이름 붙은 in으로 받고 출력은 호출 자리가 선언한 out 경로에 `backing.Set`으로 쓴다. 오류를 돌려주면 업무가 멈춘다.
+TANGDOWN 문서는 `Funcs`에 등록된 do `PresignURL`·`UploadFile`·`DeleteFile`을 부른다. 세 do는 모두 `func(ctx tangine.Context, backing tangine.Backing) error` 꼴이며, 입력은 `backing`의 이름 붙은 in으로 받고 출력은 호출 자리가 선언한 out 경로에 `backing.Set`으로 쓴다. 오류를 돌려주면 업무가 멈춘다.
 
-`tangomodel/file`과 달리 기본 모델을 주입받지 않고, 매 호출마다 입력(`endpoint`/`region`)으로 S3 클라이언트를 새로 만든다. Go `context.Context`는 `toulmin.GoContext(ctx)`로 얻어 클라이언트 설정과 S3 호출에 쓴다.
+`tangmodel/file`과 달리 기본 모델을 주입받지 않고, 매 호출마다 입력(`endpoint`/`region`)으로 S3 클라이언트를 새로 만든다. Go `context.Context`는 `tangine.GoContext(ctx)`로 얻어 클라이언트 설정과 S3 호출에 쓴다.
 
 `endpoint`가 없거나 비어 있으면 AWS 기본 엔드포인트를 쓰고, MinIO 등 사용자 지정 엔드포인트를 주면 `UsePathStyle=true`로 동작한다. 인증은 AWS SDK 기본 체인(`config.LoadDefaultConfig`)을 따른다.
 
@@ -75,24 +75,24 @@ S3 객체를 지운다.
 ## 사용 예시 (Go에서 do 직접 호출)
 
 ```go
-ctx := toulmin.NewContext()
-bucket := toulmin.InSpec{Name: "bucket", Value: "uploads"}
-key := toulmin.InSpec{Name: "key", Value: "avatars/u1.png"}
-region := toulmin.InSpec{Name: "region", Value: "ap-northeast-2"}
+ctx := tangine.NewContext()
+bucket := tangine.InSpec{Name: "bucket", Value: "uploads"}
+key := tangine.InSpec{Name: "key", Value: "avatars/u1.png"}
+region := tangine.InSpec{Name: "region", Value: "ap-northeast-2"}
 
-err := storage.PresignURL(ctx, toulmin.Backing{
+err := storage.PresignURL(ctx, tangine.Backing{
     bucket, key, region,
-    toulmin.InSpec{Name: "expires-in", Value: int64(900)},
-    toulmin.OutSpec{Name: "url", Path: []string{"signed-url"}},
+    tangine.InSpec{Name: "expires-in", Value: int64(900)},
+    tangine.OutSpec{Name: "url", Path: []string{"signed-url"}},
 })
 if err != nil { log.Fatal(err) }
 url, _ := ctx.Get("signed-url")
 fmt.Println(url)
 
-err = storage.UploadFile(ctx, toulmin.Backing{
+err = storage.UploadFile(ctx, tangine.Backing{
     bucket, key, region,
-    toulmin.InSpec{Name: "data", Value: pngBytes},
-    toulmin.InSpec{Name: "content-type", Value: "image/png"},
-    toulmin.OutSpec{Name: "url", Path: []string{"object-url"}},
+    tangine.InSpec{Name: "data", Value: pngBytes},
+    tangine.InSpec{Name: "content-type", Value: "image/png"},
+    tangine.OutSpec{Name: "url", Path: []string{"object-url"}},
 })
 ```

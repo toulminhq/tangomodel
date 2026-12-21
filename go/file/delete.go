@@ -2,15 +2,15 @@
 //ff:what Delete — do: removes key from the default FileModel
 package file
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
 // Delete is the file-delete do (@func delete): it removes key from the
 // FileModel set by Init. A file that is already missing is success (HTTP
 // 204 either way); a missing input or another storage failure is returned
 // as an error.
 // Calling it before Init (no model configured) returns an error.
-func Delete(ctx toulmin.Context, backing toulmin.Backing) error {
-	key, err := toulmin.Arg[string](ctx, backing, "key")
+func Delete(ctx tangine.Context, backing tangine.Backing) error {
+	key, err := tangine.Arg[string](ctx, backing, "key")
 	if err != nil {
 		return err
 	}
@@ -18,5 +18,5 @@ func Delete(ctx toulmin.Context, backing toulmin.Backing) error {
 	if err != nil {
 		return err
 	}
-	return model.Delete(toulmin.GoContext(ctx), key)
+	return model.Delete(tangine.GoContext(ctx), key)
 }

@@ -2,7 +2,7 @@
 //ff:what Delete — do: removes key from the cache model
 package cache
 
-import "github.com/toulminhq/toulmin/go/pkg/toulmin"
+import "github.com/tangine/tangine/go/pkg/tangine"
 
 // @func delete
 // @description 캐시에서 key를 삭제한다
@@ -11,8 +11,8 @@ import "github.com/toulminhq/toulmin/go/pkg/toulmin"
 // that is absent is not an error. A missing or mistyped input, or a model
 // failure, is returned as an error.
 // Calling it before Init (no model configured) returns an error.
-func Delete(ctx toulmin.Context, backing toulmin.Backing) error {
-	key, err := toulmin.Arg[string](ctx, backing, "key")
+func Delete(ctx tangine.Context, backing tangine.Backing) error {
+	key, err := tangine.Arg[string](ctx, backing, "key")
 	if err != nil {
 		return err
 	}
@@ -20,5 +20,5 @@ func Delete(ctx toulmin.Context, backing toulmin.Backing) error {
 	if err != nil {
 		return err
 	}
-	return model.Delete(toulmin.GoContext(ctx), key)
+	return model.Delete(tangine.GoContext(ctx), key)
 }

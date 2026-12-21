@@ -5,7 +5,7 @@ package file
 import (
 	"io"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // Download is the file-download do (@func download): it reads
@@ -13,8 +13,8 @@ import (
 // the "body" output. A missing file is returned as a not_found *errors.ServiceError
 // (code "not_found") wrapping the backend's error; any other I/O failure is
 // returned as the backend's error. Calling it before Init is an error.
-func Download(ctx toulmin.Context, backing toulmin.Backing) error {
-	key, err := toulmin.Arg[string](ctx, backing, "key")
+func Download(ctx tangine.Context, backing tangine.Backing) error {
+	key, err := tangine.Arg[string](ctx, backing, "key")
 	if err != nil {
 		return err
 	}
@@ -22,7 +22,7 @@ func Download(ctx toulmin.Context, backing toulmin.Backing) error {
 	if err != nil {
 		return err
 	}
-	rc, err := model.Download(toulmin.GoContext(ctx), key)
+	rc, err := model.Download(tangine.GoContext(ctx), key)
 	if err != nil {
 		return wrapNotFound(err)
 	}

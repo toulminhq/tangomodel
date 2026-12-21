@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	toulminerrors "github.com/toulminhq/tangostd/go/errors"
+	tangineerrors "github.com/tangine/tangstd/go/errors"
 )
 
 // openLocalRoot checks that key names a path inside the root — a relative
@@ -18,7 +18,7 @@ import (
 func openLocalRoot(root, key string, create bool) (*os.Root, string, error) {
 	name := filepath.FromSlash(key)
 	if !filepath.IsLocal(name) {
-		return nil, "", &toulminerrors.ServiceError{Code: "bad_request", Message: "invalid file key"}
+		return nil, "", &tangineerrors.ServiceError{Code: "bad_request", Message: "invalid file key"}
 	}
 	if create {
 		if err := os.MkdirAll(root, 0o755); err != nil {

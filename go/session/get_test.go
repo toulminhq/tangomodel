@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestGet(t *testing.T) {
@@ -18,18 +18,18 @@ func TestGet(t *testing.T) {
 	_ = m.Set(bg, "blank", "", time.Minute)
 	_ = m.Set(bg, "old", "v", -time.Second)
 	_ = m.Set(bg, "obj", map[string]int{"a": 1}, time.Minute)
-	out := toulmin.OutSpec{Name: "value", Path: []string{"stored"}}
-	presence := toulmin.OutSpec{Name: "found", Path: []string{"present"}}
+	out := tangine.OutSpec{Name: "value", Path: []string{"stored"}}
+	presence := tangine.OutSpec{Name: "found", Path: []string{"present"}}
 	for _, c := range []struct {
 		key, want string
 		found     bool
 	}{
 		{"live", "v", true}, {"blank", "", true}, {"old", "", false}, {"none", "", false},
 	} {
-		ctx := toulmin.NewContext()
+		ctx := tangine.NewContext()
 		ctx.Set("stored", "stale")
 		ctx.Set("present", true)
-		if err := Get(ctx, toulmin.Backing{toulmin.InSpec{Name: "key", Value: c.key}, out, presence}); err != nil {
+		if err := Get(ctx, tangine.Backing{tangine.InSpec{Name: "key", Value: c.key}, out, presence}); err != nil {
 			t.Fatal(err)
 		}
 		if got, ok := ctx.Get("present"); !ok || got != c.found {
@@ -39,20 +39,20 @@ func TestGet(t *testing.T) {
 			t.Fatalf("%s: value=%v", c.key, got)
 		}
 	}
-	ctx := toulmin.NewContext()
-	key := toulmin.InSpec{Name: "key", Value: "live"}
-	if err := Get(ctx, toulmin.Backing{out}); err == nil {
+	ctx := tangine.NewContext()
+	key := tangine.InSpec{Name: "key", Value: "live"}
+	if err := Get(ctx, tangine.Backing{out}); err == nil {
 		t.Fatal("expected missing key error")
 	}
-	if err := Get(ctx, toulmin.Backing{toulmin.InSpec{Name: "key", Value: "obj"}, out}); err == nil {
+	if err := Get(ctx, tangine.Backing{tangine.InSpec{Name: "key", Value: "obj"}, out}); err == nil {
 		t.Fatal("non-string stored value: want decode error")
 	}
 	Init(errModel{})
-	if err := Get(ctx, toulmin.Backing{key, out}); err == nil {
+	if err := Get(ctx, tangine.Backing{key, out}); err == nil {
 		t.Fatal("expected model error")
 	}
 	Init(nil)
-	if err := Get(ctx, toulmin.Backing{key, out}); err == nil {
+	if err := Get(ctx, tangine.Backing{key, out}); err == nil {
 		t.Fatal("before Init: want error")
 	}
 }

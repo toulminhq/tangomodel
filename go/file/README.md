@@ -1,14 +1,14 @@
 # file
 
-파일/객체 저장소의 업로드, 다운로드, 삭제와 레코드 순회를 제공한다. 로컬 디스크와 AWS S3 두 백엔드를 `FileModel` 인터페이스로 추상화한다. ssac `pkg/file`을 toulmin rule/do 꼴로 옮겼다.
+파일/객체 저장소의 업로드, 다운로드, 삭제와 레코드 순회를 제공한다. 로컬 디스크와 AWS S3 두 백엔드를 `FileModel` 인터페이스로 추상화한다. ssac `pkg/file`을 tangine rule/do 꼴로 옮겼다.
 SQL로 로컬 CSV·TSV·JSONL을 집계할 때는 선택 모듈 [DuckDB SQL Model](../duckdb/README.md)을 사용한다.
 
 
 ## 개요
 
-TANGO 문서는 `Funcs`에 등록된 do `Upload`·`Download`·`Delete`·`Records`를 부른다. 네 do는 모두 `func(ctx toulmin.Context, backing toulmin.Backing) error` 꼴이며, 입력은 `backing`의 이름 붙은 in으로 받고 출력은 호출 자리가 선언한 out 경로에 `backing.Set`으로 쓴다. 오류를 돌려주면 업무가 멈춘다.
+TANGDOWN 문서는 `Funcs`에 등록된 do `Upload`·`Download`·`Delete`·`Records`를 부른다. 네 do는 모두 `func(ctx tangine.Context, backing tangine.Backing) error` 꼴이며, 입력은 `backing`의 이름 붙은 in으로 받고 출력은 호출 자리가 선언한 out 경로에 `backing.Set`으로 쓴다. 오류를 돌려주면 업무가 멈춘다.
 
-백엔드는 `FileModel` 인터페이스로 분리되어 있으며, 애플리케이션 부트스트랩에서 `file.Init(model)`을 호출해 패키지 기본 모델을 주입한다. 네 do는 이 기본 모델에 위임한다. Go `context.Context`는 `toulmin.GoContext(ctx)`로 얻는다(호스트가 요청 컨텍스트를 실어 보내면 그것, 아니면 `context.Background()`).
+백엔드는 `FileModel` 인터페이스로 분리되어 있으며, 애플리케이션 부트스트랩에서 `file.Init(model)`을 호출해 패키지 기본 모델을 주입한다. 네 do는 이 기본 모델에 위임한다. Go `context.Context`는 `tangine.GoContext(ctx)`로 얻는다(호스트가 요청 컨텍스트를 실어 보내면 그것, 아니면 `context.Background()`).
 
 ## do 함수 (`Funcs`)
 
@@ -21,10 +21,10 @@ TANGO 문서는 `Funcs`에 등록된 do `Upload`·`Download`·`Delete`·`Records
 
 오류: 입력이 없거나 타입이 틀리면 오류. `Init` 전에(또는 `Init(nil)` 뒤에) 부르면 panic 대신 오류 `"file: model not configured (call file.Init first)"`. 백엔드 실패(디렉터리 생성, S3 PutObject/GetObject/DeleteObject 실패, 읽기 실패)는 그대로 전파. 단 삭제에서 없는 파일(로컬 `fs.ErrNotExist`, S3 NoSuchKey·404)은 오류가 아니다(`FileModel.Delete`도 같다). out 경로가 잘못되면 `backing.Set`의 오류.
 
-`Download`의 "없음": 백엔드가 파일/객체가 없다고 알리면(로컬 `errors.Is(err, fs.ErrNotExist)`, S3 `*types.NoSuchKey` 또는 HTTP 404 응답 오류 — S3 `GetObject`는 없는 키에 404를 준다) `tangostd/errors`의 `ServiceError{Code: "not_found", Cause: err}`로 감싸 돌려준다. 원래 오류는 `Cause`로 남아 `errors.Is`/`errors.As`로 닿는다. 다른 오류는 그대로다.
+`Download`의 "없음": 백엔드가 파일/객체가 없다고 알리면(로컬 `errors.Is(err, fs.ErrNotExist)`, S3 `*types.NoSuchKey` 또는 HTTP 404 응답 오류 — S3 `GetObject`는 없는 키에 404를 준다) `tangstd/errors`의 `ServiceError{Code: "not_found", Cause: err}`로 감싸 돌려준다. 원래 오류는 `Cause`로 남아 `errors.Is`/`errors.As`로 닿는다. 다른 오류는 그대로다.
 
 ```go
-var se *errors.ServiceError // github.com/toulminhq/tangostd/go/errors
+var se *errors.ServiceError // github.com/tangine/tangstd/go/errors
 if err := file.Download(ctx, backing); stderrors.As(err, &se) && se.Code == "not_found" {
     // 없음
 }
@@ -35,17 +35,17 @@ if err := file.Download(ctx, backing); stderrors.As(err, &se) && se.Code == "not
 `start`와 `end`는 헤더를 제외한 데이터 레코드 번호다. 1부터 시작해 양 끝을 포함한다. 생략하면 각각 첫 레코드와 파일 끝이다. 시작점까지 순차적으로 건너뛰고 종료점에서 멈춘다. 역순, 0 이하, 선언한 범위의 맥락 참조 누락은 오류다.
 
 ```go
-ctx := toulmin.NewContext()
-err := file.Records(ctx, toulmin.Backing{
-    toulmin.InSpec{Name: "key", Value: "products.csv"},
-    toulmin.InSpec{Name: "format", Value: "csv"},
-    toulmin.InSpec{Name: "header", Value: true},
-    toulmin.InSpec{Name: "start", Value: int64(2)},
-    toulmin.InSpec{Name: "end", Value: int64(5)},
-    toulmin.OutSpec{Name: "result", Path: []string{"rows"}},
+ctx := tangine.NewContext()
+err := file.Records(ctx, tangine.Backing{
+    tangine.InSpec{Name: "key", Value: "products.csv"},
+    tangine.InSpec{Name: "format", Value: "csv"},
+    tangine.InSpec{Name: "header", Value: true},
+    tangine.InSpec{Name: "start", Value: int64(2)},
+    tangine.InSpec{Name: "end", Value: int64(5)},
+    tangine.OutSpec{Name: "result", Path: []string{"rows"}},
 })
 if err != nil { return err }
-return tango.Each(ctx, "rows", "row", func(c toulmin.Context) error {
+return tangdown.Each(ctx, "rows", "row", func(c tangine.Context) error {
     row, _ := c.Get("row")
     fmt.Println(row)
     return nil
@@ -60,7 +60,7 @@ return tango.Each(ctx, "rows", "row", func(c toulmin.Context) error {
 
 읽기 버퍼는 64 KiB이며, 줄바꿈을 포함한 논리 레코드 하나가 8 MiB를 넘으면 해당 위치에서 실패한다. 소비자는 동기적으로 `func(context.Context, func(any) error) error`를 한 번 호출한다. 정상 종료, 오류, 취소 시 원본을 한 번 닫는다. 사용자 정의 Model의 리더는 읽는 중에도 안전하게 닫혀야 하며 취소 시 대기 중인 읽기를 풀어야 한다. 다시 소비하려면 `Records`를 새로 호출한다.
 
-대량 처리에는 `Each`를 사용한다. 스트림에 대한 Toulmin의 `All`과 `Any`는 모든 판정 근거를 보존하므로 65,536건, JSON으로 표현한 근거 합계 16 MiB까지 허용한다. 근거 인코딩 실패나 상한 초과 시 판정 전체가 실패한다. 이 수치는 Go 런타임의 실제 메모리 상한을 의미하지 않는다.
+대량 처리에는 `Each`를 사용한다. 스트림에 대한 Tangine의 `All`과 `Any`는 모든 판정 근거를 보존하므로 65,536건, JSON으로 표현한 근거 합계 16 MiB까지 허용한다. 근거 인코딩 실패나 상한 초과 시 판정 전체가 실패한다. 이 수치는 Go 런타임의 실제 메모리 상한을 의미하지 않는다.
 
 ## 모델/인터페이스 (Go API)
 
@@ -108,17 +108,17 @@ file.Init(file.NewS3File(s3Client, "my-bucket"))
 func main() {
     file.Init(file.NewLocalFile("/var/uploads"))
 
-    ctx := toulmin.NewContext()
-    key := toulmin.InSpec{Name: "key", Value: "a/b/c.txt"}
+    ctx := tangine.NewContext()
+    key := tangine.InSpec{Name: "key", Value: "a/b/c.txt"}
 
-    err := file.Upload(ctx, toulmin.Backing{key, toulmin.InSpec{Name: "body", Value: "hello"}})
+    err := file.Upload(ctx, tangine.Backing{key, tangine.InSpec{Name: "body", Value: "hello"}})
     if err != nil { log.Fatal(err) }
 
-    err = file.Download(ctx, toulmin.Backing{key, toulmin.OutSpec{Name: "body", Path: []string{"content"}}})
+    err = file.Download(ctx, tangine.Backing{key, tangine.OutSpec{Name: "body", Path: []string{"content"}}})
     if err != nil { log.Fatal(err) }
     content, _ := ctx.Get("content")
     fmt.Println(content)
 
-    _ = file.Delete(ctx, toulmin.Backing{key})
+    _ = file.Delete(ctx, tangine.Backing{key})
 }
 ```

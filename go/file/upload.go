@@ -5,19 +5,19 @@ package file
 import (
 	"strings"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 // Upload is the file-upload do (@func upload): it stores body under key in
 // the FileModel set by Init and writes key to the "key" output. A missing
 // input or a storage failure is returned as an error.
 // Calling it before Init (no model configured) returns an error.
-func Upload(ctx toulmin.Context, backing toulmin.Backing) error {
-	key, err := toulmin.Arg[string](ctx, backing, "key")
+func Upload(ctx tangine.Context, backing tangine.Backing) error {
+	key, err := tangine.Arg[string](ctx, backing, "key")
 	if err != nil {
 		return err
 	}
-	body, err := toulmin.Arg[string](ctx, backing, "body")
+	body, err := tangine.Arg[string](ctx, backing, "body")
 	if err != nil {
 		return err
 	}
@@ -25,7 +25,7 @@ func Upload(ctx toulmin.Context, backing toulmin.Backing) error {
 	if err != nil {
 		return err
 	}
-	if err := model.Upload(toulmin.GoContext(ctx), key, strings.NewReader(body)); err != nil {
+	if err := model.Upload(tangine.GoContext(ctx), key, strings.NewReader(body)); err != nil {
 		return err
 	}
 	return backing.Set(ctx, "key", key)

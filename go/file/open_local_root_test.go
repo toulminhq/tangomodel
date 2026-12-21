@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	toulminerrors "github.com/toulminhq/tangostd/go/errors"
+	tangineerrors "github.com/tangine/tangstd/go/errors"
 )
 
 // TestOpenLocalRoot covers every branch of openLocalRoot.
@@ -17,7 +17,7 @@ func TestOpenLocalRoot(t *testing.T) {
 	dir := t.TempDir()
 
 	_, _, err := openLocalRoot(dir, "../x", false)
-	var se *toulminerrors.ServiceError
+	var se *tangineerrors.ServiceError
 	if !stderrors.As(err, &se) || se.Status != 0 || se.Code != "bad_request" {
 		t.Fatalf("key out of the root: got %v, want a bad_request ServiceError", err)
 	}

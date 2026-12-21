@@ -1,4 +1,4 @@
-module github.com/toulminhq/tangomodel/go/duckdb
+module github.com/tangine/tangmodel/go/duckdb
 
 go 1.27.5
 

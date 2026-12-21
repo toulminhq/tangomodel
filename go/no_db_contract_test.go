@@ -1,6 +1,6 @@
 //ff:func feature=rules type=rule control=iteration dimension=1
 //ff:what TestNoDBContract — 어떤 interface.yaml 도 SQL 포트·canonical DDL/쿼리·SQL 문·postgres 구현 계약을 두지 않는다 (DB 를 감싼 주입 저장소 금지)
-package tangomodel
+package tangmodel
 
 import (
 	"io/fs"

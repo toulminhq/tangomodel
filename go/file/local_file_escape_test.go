@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	toulminerrors "github.com/toulminhq/tangostd/go/errors"
+	tangineerrors "github.com/tangine/tangstd/go/errors"
 )
 
 func TestLocalFileEscape(t *testing.T) {
@@ -23,7 +23,7 @@ func TestLocalFileEscape(t *testing.T) {
 	}
 	f := NewLocalFile(root)
 	invalidKey := func(err error) bool {
-		var se *toulminerrors.ServiceError
+		var se *tangineerrors.ServiceError
 		return errors.As(err, &se) && se.Status == 0 && se.Code == "bad_request"
 	}
 	for _, key := range []string{"../secret.txt", "a/../../secret.txt", outside, ""} {

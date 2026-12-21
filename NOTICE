@@ -1,4 +1,4 @@
-tangomodel
+tangmodel
 Copyright (c) 2026 park-jun-woo
 
 This product is licensed under the MIT License. See the LICENSE file for the
@@ -9,20 +9,20 @@ The Go modules below are dependencies. Their licenses remain separate.
 ================================================================================
 
 --------------------------------------------------------------------------------
-Go (module: github.com/toulminhq/tangomodel/go)
+Go (module: github.com/tangine/tangmodel/go)
 --------------------------------------------------------------------------------
 The following third-party modules are imported directly by the library code.
 Their transitive dependencies are distributed under their own licenses.
 
-* github.com/toulminhq/toulmin/go  (toulmin engine core)
+* github.com/tangine/tangine/go  (tangine engine core)
     License:     MIT
     Copyright:   Copyright (c) 2026 park-jun-woo
-    URL:         https://github.com/toulminhq/toulmin
+    URL:         https://github.com/tangine/tangine
 
-* github.com/toulminhq/tangostd/go  (TANGO service errors)
+* github.com/tangine/tangstd/go  (TANGDOWN service errors)
     License:     MIT
     Copyright:   Copyright (c) 2026 park-jun-woo
-    URL:         https://github.com/toulminhq/tangostd
+    URL:         https://github.com/tangine/tangstd
 
 * github.com/aws/aws-sdk-go-v2  v1.49.0
   github.com/aws/aws-sdk-go-v2/config  v1.33.26
@@ -61,7 +61,7 @@ Apache-2.0 NOTICE files of the modules above, reproduced as required:
     Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 
 --------------------------------------------------------------------------------
-Optional Go module: github.com/toulminhq/tangomodel/go/duckdb
+Optional Go module: github.com/tangine/tangmodel/go/duckdb
 --------------------------------------------------------------------------------
 
 * github.com/duckdb/duckdb-go/v2 v2.20001.0

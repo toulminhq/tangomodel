@@ -7,26 +7,26 @@ import (
 	"testing"
 	"time"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestDelete(t *testing.T) {
 	m := NewMemorySession()
 	Init(m)
 	_ = m.Set(context.Background(), "k", "v", time.Minute)
-	ctx := toulmin.NewContext()
-	if err := Delete(ctx, toulmin.Backing{toulmin.InSpec{Name: "key", Value: "k"}}); err != nil {
+	ctx := tangine.NewContext()
+	if err := Delete(ctx, tangine.Backing{tangine.InSpec{Name: "key", Value: "k"}}); err != nil {
 		t.Fatal(err)
 	}
 	var got string
 	if found, _ := m.Get(context.Background(), "k", &got); found {
 		t.Fatalf("still stored: %q", got)
 	}
-	if err := Delete(ctx, toulmin.Backing{}); err == nil {
+	if err := Delete(ctx, tangine.Backing{}); err == nil {
 		t.Fatal("expected missing key error")
 	}
 	Init(nil)
-	if err := Delete(ctx, toulmin.Backing{toulmin.InSpec{Name: "key", Value: "k"}}); err == nil {
+	if err := Delete(ctx, tangine.Backing{tangine.InSpec{Name: "key", Value: "k"}}); err == nil {
 		t.Fatal("before Init: want error")
 	}
 }

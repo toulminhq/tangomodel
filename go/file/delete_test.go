@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/toulminhq/toulmin/go/pkg/toulmin"
+	"github.com/tangine/tangine/go/pkg/tangine"
 )
 
 func TestDelete(t *testing.T) {
@@ -17,15 +17,15 @@ func TestDelete(t *testing.T) {
 		t.Fatal(err)
 	}
 	Init(NewLocalFile(root))
-	ctx := toulmin.NewContext()
-	key := toulmin.Backing{toulmin.InSpec{Name: "key", Value: "a.txt"}}
+	ctx := tangine.NewContext()
+	key := tangine.Backing{tangine.InSpec{Name: "key", Value: "a.txt"}}
 	if err := Delete(ctx, key); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := os.Stat(path); !os.IsNotExist(err) {
 		t.Fatalf("file still there: %v", err)
 	}
-	if err := Delete(ctx, toulmin.Backing{}); err == nil {
+	if err := Delete(ctx, tangine.Backing{}); err == nil {
 		t.Fatal("missing key: want error")
 	}
 	if err := Delete(ctx, key); err != nil {
