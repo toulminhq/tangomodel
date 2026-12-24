@@ -1,6 +1,6 @@
 # tangmodel
 
-[![version](https://img.shields.io/badge/version-v1.0.1-blue)](https://github.com/tangine/tangmodel/releases)
+[![version](https://img.shields.io/badge/version-v1.0.2-blue)](https://github.com/tangine/tangmodel/releases)
 
 TANGDOWN 업무에 세션, 캐시와 파일 저장소를 연결하는 Go 라이브러리다. 호스트가 저장소 구현을 주입한다.
 
