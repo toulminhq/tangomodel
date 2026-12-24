@@ -7,7 +7,7 @@
 `tangmodel/go`와 별도 Go 모듈이다. DuckDB를 사용하는 앱의 `go.mod`에만 추가한다. 로컬 체크아웃을 사용하는 앱에서는 아래 명령으로 연결한다.
 
 ```sh
-go mod edit -replace=github.com/tangine/tangmodel/go/pkg/duckdb=/path/to/tangmodel/go/duckdb
+go mod edit -replace=github.com/tangine/tangmodel/go/pkg/duckdb=/path/to/tangmodel/go/pkg/duckdb
 go mod edit -require=github.com/tangine/tangmodel/go/pkg/duckdb@v0.0.0
 ```
 
@@ -70,7 +70,7 @@ func SupplierCounts(ctx tangine.Context, backing tangine.Backing) error {
 
 ## 검증
 
-`tangmodel/go/duckdb`에서 독립적으로 실행한다.
+`tangmodel/go/pkg/duckdb`에서 독립적으로 실행한다.
 
 ```sh
 ulimit -v 8000000

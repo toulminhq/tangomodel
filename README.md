@@ -13,18 +13,18 @@ git clone https://github.com/tangine/tangine.git
 git clone https://github.com/tangine/tangstd.git
 git clone https://github.com/tangine/tangmodel.git
 cd tangmodel/go
-GOWORK=off go test ./session -run '^Test(MemorySession_SetGetDelete)$'
+GOWORK=off go test ./pkg/session -run '^Test(MemorySession_SetGetDelete)$'
 ```
 
 Go에서 가져올 때는 `github.com/tangine/tangmodel/go/pkg/session`처럼 패키지까지 지정한다. 다른 프로젝트에서 로컬 판본을 사용할 때는 호스트의 Go 워크스페이스에 각 저장소의 `go` 디렉터리를 등록한다. 예제 문서의 `tangstd/…`는 TANGDOWN 참조 이름이다.
 
 ## 패키지
 
-- [session](go/session/README.md)과 [cache](go/cache/README.md)는 만료 시간이 있는 값을 다룬다.
-- [file](go/file/README.md)은 로컬 또는 S3 파일을 읽고 쓴다. `Records`의 결과는 한 번만 순회할 수 있다.
-- [storage](go/storage/README.md)는 S3 업로드, 삭제, 서명 URL 발급에 쓰인다. 실제 S3 접근에는 호스트의 AWS 설정이 필요하다.
-- [pgtypex](go/pgtypex/README.md)는 생성 코드에서 PostgreSQL 자료형을 변환한다.
-- [duckdb](go/duckdb/README.md)는 CSV·TSV·JSONL 한 파일을 SQL로 집계하는 선택 모듈이다. 별도의 go.mod를 사용하므로 상위 모듈의 테스트 범위에서 빠진다. CGO와 C++ 런타임이 필요하며 Linux에서 검증했다. Windows는 지원하지 않는다.
+- [session](go/pkg/session/README.md)과 [cache](go/pkg/cache/README.md)는 만료 시간이 있는 값을 다룬다.
+- [file](go/pkg/file/README.md)은 로컬 또는 S3 파일을 읽고 쓴다. `Records`의 결과는 한 번만 순회할 수 있다.
+- [storage](go/pkg/storage/README.md)는 S3 업로드, 삭제, 서명 URL 발급에 쓰인다. 실제 S3 접근에는 호스트의 AWS 설정이 필요하다.
+- [pgtypex](go/pkg/pgtypex/README.md)는 생성 코드에서 PostgreSQL 자료형을 변환한다.
+- [duckdb](go/pkg/duckdb/README.md)는 CSV·TSV·JSONL 한 파일을 SQL로 집계하는 선택 모듈이다. 별도의 go.mod를 사용하므로 상위 모듈의 테스트 범위에서 빠진다. CGO와 C++ 런타임이 필요하며 Linux에서 검증했다. Windows는 지원하지 않는다.
 
 ## 사용 예
 
