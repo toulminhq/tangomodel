@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	tangineerrors "github.com/tangine/tangstd/go/errors"
+	tangineerrors "github.com/tangine/tangstd/go/pkg/errors"
 )
 
 // openLocalRoot checks that key names a path inside the root — a relative

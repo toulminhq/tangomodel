@@ -24,7 +24,7 @@ TANGDOWN 문서는 `Funcs`에 등록된 do `Upload`·`Download`·`Delete`·`Reco
 `Download`의 "없음": 백엔드가 파일/객체가 없다고 알리면(로컬 `errors.Is(err, fs.ErrNotExist)`, S3 `*types.NoSuchKey` 또는 HTTP 404 응답 오류 — S3 `GetObject`는 없는 키에 404를 준다) `tangstd/errors`의 `ServiceError{Code: "not_found", Cause: err}`로 감싸 돌려준다. 원래 오류는 `Cause`로 남아 `errors.Is`/`errors.As`로 닿는다. 다른 오류는 그대로다.
 
 ```go
-var se *errors.ServiceError // github.com/tangine/tangstd/go/errors
+var se *errors.ServiceError // github.com/tangine/tangstd/go/pkg/errors
 if err := file.Download(ctx, backing); stderrors.As(err, &se) && se.Code == "not_found" {
     // 없음
 }

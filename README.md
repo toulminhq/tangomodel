@@ -16,7 +16,7 @@ cd tangmodel/go
 GOWORK=off go test ./session -run '^Test(MemorySession_SetGetDelete)$'
 ```
 
-Go에서 가져올 때는 `github.com/tangine/tangmodel/go/session`처럼 패키지까지 지정한다. 다른 프로젝트에서 로컬 판본을 사용할 때는 호스트의 Go 워크스페이스에 각 저장소의 `go` 디렉터리를 등록한다. 예제 문서의 `tangstd/…`는 TANGDOWN 참조 이름이다.
+Go에서 가져올 때는 `github.com/tangine/tangmodel/go/pkg/session`처럼 패키지까지 지정한다. 다른 프로젝트에서 로컬 판본을 사용할 때는 호스트의 Go 워크스페이스에 각 저장소의 `go` 디렉터리를 등록한다. 예제 문서의 `tangstd/…`는 TANGDOWN 참조 이름이다.
 
 ## 패키지
 

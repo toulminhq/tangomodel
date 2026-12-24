@@ -1,14 +1,14 @@
 # DuckDB SQL Model
 
-`github.com/tangine/tangmodel/go/duckdb`는 로컬 CSV·TSV·JSONL 한 파일에 대해 이름이 있는 SELECT를 실행한다. 공급사별 건수처럼 집계가 필요하면 이 모듈을 선택한다. 원본 순서나 구간만 필요할 때는 [file.Records](../file/README.md)를 사용할 수 있다.
+`github.com/tangine/tangmodel/go/pkg/duckdb`는 로컬 CSV·TSV·JSONL 한 파일에 대해 이름이 있는 SELECT를 실행한다. 공급사별 건수처럼 집계가 필요하면 이 모듈을 선택한다. 원본 순서나 구간만 필요할 때는 [file.Records](../file/README.md)를 사용할 수 있다.
 
 ## 모듈 선택
 
 `tangmodel/go`와 별도 Go 모듈이다. DuckDB를 사용하는 앱의 `go.mod`에만 추가한다. 로컬 체크아웃을 사용하는 앱에서는 아래 명령으로 연결한다.
 
 ```sh
-go mod edit -replace=github.com/tangine/tangmodel/go/duckdb=/path/to/tangmodel/go/duckdb
-go mod edit -require=github.com/tangine/tangmodel/go/duckdb@v0.0.0
+go mod edit -replace=github.com/tangine/tangmodel/go/pkg/duckdb=/path/to/tangmodel/go/duckdb
+go mod edit -require=github.com/tangine/tangmodel/go/pkg/duckdb@v0.0.0
 ```
 
 코드에서 모듈을 가져온 뒤 `go mod tidy`를 실행한다. 드라이버는 CGO와 C++ 런타임이 필요하다. Linux의 `/proc/self/fd`에서 검증했다. macOS의 `/dev/fd` 경로는 미검증이며 Windows는 지원하지 않는다.
@@ -16,7 +16,7 @@ go mod edit -require=github.com/tangine/tangmodel/go/duckdb@v0.0.0
 ## 이름 있는 쿼리
 
 ```go
-import "github.com/tangine/tangmodel/go/duckdb"
+import "github.com/tangine/tangmodel/go/pkg/duckdb"
 
 var supplierCounts = duckdb.Query{
     Name: "SupplierCounts",

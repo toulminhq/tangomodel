@@ -2,7 +2,7 @@
 //ff:what wrapNotFound — turns a backend "not found" error into a not_found ServiceError; other errors pass through
 package file
 
-import tangineerrors "github.com/tangine/tangstd/go/errors"
+import tangineerrors "github.com/tangine/tangstd/go/pkg/errors"
 
 // wrapNotFound wraps err as a status-free not_found error (cause:
 // err) when the backend reports a missing file (see isNotFound). Any other

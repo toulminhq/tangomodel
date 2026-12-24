@@ -12,7 +12,7 @@ import (
 	"testing"
 
 	"github.com/aws/aws-sdk-go-v2/service/s3/types"
-	tangineerrors "github.com/tangine/tangstd/go/errors"
+	tangineerrors "github.com/tangine/tangstd/go/pkg/errors"
 )
 
 func TestWrapNotFound(t *testing.T) {

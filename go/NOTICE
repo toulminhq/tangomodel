@@ -61,7 +61,7 @@ Apache-2.0 NOTICE files of the modules above, reproduced as required:
     Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 
 --------------------------------------------------------------------------------
-Optional Go module: github.com/tangine/tangmodel/go/duckdb
+Optional Go module: github.com/tangine/tangmodel/go/pkg/duckdb
 --------------------------------------------------------------------------------
 
 * github.com/duckdb/duckdb-go/v2 v2.20001.0

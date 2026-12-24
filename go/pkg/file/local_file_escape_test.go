@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	tangineerrors "github.com/tangine/tangstd/go/errors"
+	tangineerrors "github.com/tangine/tangstd/go/pkg/errors"
 )
 
 func TestLocalFileEscape(t *testing.T) {

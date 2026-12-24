@@ -40,7 +40,7 @@ INTERVAL ↔ string 은 ISO 8601 duration (`PT1H30M0S`) 표기를 사용한다. 
 import (
     "github.com/jackc/pgx/v5/pgtype"
     "github.com/oapi-codegen/runtime/types"
-    "github.com/tangine/tangmodel/go/pgtypex"
+    "github.com/tangine/tangmodel/go/pkg/pgtypex"
 )
 
 // request → sqlc 인자

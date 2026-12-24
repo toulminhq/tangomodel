@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	tangineerrors "github.com/tangine/tangstd/go/errors"
+	tangineerrors "github.com/tangine/tangstd/go/pkg/errors"
 )
 
 // TestOpenLocalRoot covers every branch of openLocalRoot.
